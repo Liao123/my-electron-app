@@ -1,0 +1,30 @@
+{
+  "name": "nest-agent-demo",
+  "private": true,
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch"
+  },
+  "dependencies": {
+    "@langchain/core": "latest",
+    "@langchain/mcp-adapters": "latest",
+    "@langchain/openai": "latest",
+    "@nestjs/common": "latest",
+    "@nestjs/core": "latest",
+    "@nestjs/platform-express": "latest",
+    "deepagents": "latest",
+    "dotenv": "latest",
+    "langchain": "latest",
+    "reflect-metadata": "latest",
+    "rxjs": "latest"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "latest",
+    "@nestjs/schematics": "latest",
+    "@nestjs/testing": "latest",
+    "@types/node": "latest",
+    "ts-node": "latest",
+    "typescript": "^6.0.0"
+  }
+}
