@@ -4,6 +4,7 @@ const {
 } = require('electron');
 const path = require('path');
 const { createSidebarLayout } = require('./sidebar-layout');
+const { enableSilentDownloads } = require('./download-handler');
 
 const DESIGN_URL =
   'https://js.design/f/I9IiJQ?mode=design&p=VcE4OCP821';
@@ -21,6 +22,7 @@ function createMainWindow() {
 
   const browserView = new WebContentsView();
   mainWindow.contentView.addChildView(browserView);
+  enableSilentDownloads(browserView.webContents);
 
   const disposeSidebarLayout = createSidebarLayout(
     mainWindow,

@@ -8,6 +8,7 @@ import { ChatOpenAI } from "@langchain/openai";
 import { createDeepAgent } from "deepagents";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createDownloadStatusTool } from "./tools/download-status-tool";
 
 function contentText(content: any) {
   if (Array.isArray(content)) {
@@ -43,6 +44,7 @@ export class AgentService implements OnModuleInit {
     return this.status;
   }
 
+  // 与 Agent 聊天
   async chat(message: string) {
     if (!this.agent) {
       throw new Error(this.status.message);
@@ -67,6 +69,7 @@ export class AgentService implements OnModuleInit {
     }
   }
 
+  //创建 Deep Agent
   private async createAgent() {
     const client = new MultiServerMCPClient({
       browser: {
@@ -80,7 +83,11 @@ export class AgentService implements OnModuleInit {
       },
     });
 
-    const tools = await client.getTools();
+    const browserTools = await client.getTools();
+    const tools = [
+      ...browserTools,
+      createDownloadStatusTool(),
+    ];
     const baseUrl = process.env.OPENAI_BASE_URL?.replace(/\/$/, "");
     const model = new ChatOpenAI({
       model: (process.env.MODEL ?? "openai:gpt-5.5").replace(/^openai:/, ""),
@@ -96,6 +103,7 @@ export class AgentService implements OnModuleInit {
     });
   }
 
+  //加载skills
   private readSkills() {
     const projectDir = join(process.cwd(), "..");
     const skillsDir = join(process.cwd(), "skills");
@@ -111,6 +119,10 @@ export class AgentService implements OnModuleInit {
       join(skillsDir, "select-page-and-focus.md"),
       "utf8",
     );
-    return `${playbook}\n\n${pageList}\n\n${pageFocus}`;
+    const exportLayer = readFileSync(
+      join(skillsDir, "export-selected-layer.md"),
+      "utf8",
+    );
+    return `${playbook}\n\n${pageList}\n\n${pageFocus}\n\n${exportLayer}`;
   }
 }
